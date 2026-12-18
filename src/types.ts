@@ -57,7 +57,7 @@ export type Sgtin96Input = {
   itemReference: string | number;
   /** Serial number for the individual item. */
   serial: string | number | bigint;
-  /** Filter value used in tag encoding. */
+  /** Filter value used in tag encoding (0-7). Defaults to 0 ("all others"). */
   filter?: number;
   /** Partition value used in tag encoding. */
   partition?: number;
@@ -82,12 +82,30 @@ export type Gid96Input = {
   serial: string | number | bigint;
 };
 
+/** Options shared by the GTIN-to-SGTIN-96 encoders. */
+type TradeItemToSgtin96Options = {
+  /** Length of the company prefix portion. */
+  companyPrefixLength: number;
+  /** Serial number for the individual item. */
+  serial: string | number | bigint;
+  /** Indicator digit used to form the GTIN. */
+  indicatorDigit?: number;
+  /**
+   * Filter value used in tag encoding (0-7). Defaults to 1 ("point of sale
+   * item"), unlike `encodeSgtin96`, which defaults to 0.
+   */
+  filter?: number;
+  /** Partition value used in tag encoding. */
+  partition?: number;
+};
+
 /**
- * Input for converting a UPC-A into an SGTIN-96 EPC.
+ * Input for converting a GTIN-12 into an SGTIN-96 EPC. Give the code as either
+ * `gtin12` or `upc` (UPC-A is the barcode form of GTIN-12).
  *
  * @example
  * ```ts
- * const input: UpcToSgtin96Input = {
+ * const input: Gtin12ToSgtin96Input = {
  *   upc: '036000291452',
  *   companyPrefixLength: 6,
  *   serial: 123,
@@ -97,19 +115,6 @@ export type Gid96Input = {
  * // => '036000291452'
  * ```
  */
-type TradeItemToSgtin96Options = {
-  /** Length of the company prefix portion. */
-  companyPrefixLength: number;
-  /** Serial number for the individual item. */
-  serial: string | number | bigint;
-  /** Indicator digit used to form the GTIN. */
-  indicatorDigit?: number;
-  /** Filter value used in tag encoding. */
-  filter?: number;
-  /** Partition value used in tag encoding. */
-  partition?: number;
-};
-
 export type Gtin12ToSgtin96Input = TradeItemToSgtin96Options &
   (
     | { /** 12-digit GTIN-12. */ gtin12: string; upc?: never }
@@ -119,6 +124,10 @@ export type Gtin12ToSgtin96Input = TradeItemToSgtin96Options &
 /** Input for converting a UPC-A into an SGTIN-96 EPC. */
 export type UpcToSgtin96Input = Gtin12ToSgtin96Input;
 
+/**
+ * Input for converting a GTIN-13 into an SGTIN-96 EPC. Give the code as either
+ * `gtin13` or `ean13`.
+ */
 export type Gtin13ToSgtin96Input = TradeItemToSgtin96Options &
   (
     | { /** 13-digit GTIN-13. */ gtin13: string; ean13?: never }
@@ -128,6 +137,10 @@ export type Gtin13ToSgtin96Input = TradeItemToSgtin96Options &
 /** Input for converting an EAN-13 into an SGTIN-96 EPC. */
 export type Ean13ToSgtin96Input = Gtin13ToSgtin96Input;
 
+/**
+ * Input for converting a GTIN-8 into an SGTIN-96 EPC. Give the code as either
+ * `gtin8` or `ean8`.
+ */
 export type Gtin8ToSgtin96Input = TradeItemToSgtin96Options &
   (
     | { /** 8-digit GTIN-8. */ gtin8: string; ean8?: never }
