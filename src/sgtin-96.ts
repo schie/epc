@@ -538,9 +538,6 @@ function normalizeSgtinSerial(value: string | number | bigint): bigint {
     }
   }
   const serial = normalizeBigInt(value, 'serial');
-  if (serial <= 0n) {
-    throw new Error('serial must be a positive integer');
-  }
   if (serial > 274_877_906_943n) {
     throw new Error('serial must be less than or equal to 274877906943');
   }
