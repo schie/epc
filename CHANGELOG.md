@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.0.0](https://github.com/schie/epc/compare/v1.0.0...v2.0.0) (2026-12-18)
+
+
+### ⚠ BREAKING CHANGES
+
+* **sgtin:** `encodeSgtin96` now throws when `companyPrefix` is a number and `partition` is not set, including prefixes with no leading zero (such as `4006381`) that previously encoded correctly. Pass the company prefix as a string (`'4006381'`), or keep the number and set `partition`.
+
+### Bug Fixes
+
+* **sgtin:** accept serial 0 in the GTIN/UPC/EAN encoders ([9a54480](https://github.com/schie/epc/commit/9a544801aa6a335d0e4eb49cb46cb216b47cf39d))
+* **sgtin:** reject a numeric companyPrefix without a partition ([34a6d84](https://github.com/schie/epc/commit/34a6d847e95a418182023c041b3fa5a053361d10))
+* throw descriptive errors for input of the wrong type ([a32d940](https://github.com/schie/epc/commit/a32d9406503c9a51cd181c93b2eaeb51b113fde1))
+
 ## [1.0.0](https://github.com/schie/epc/compare/v0.2.0...v1.0.0) (2026-09-11)
 
 
