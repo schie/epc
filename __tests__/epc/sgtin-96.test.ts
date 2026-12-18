@@ -71,6 +71,30 @@ describe('encodeSgtin96 and parseSgtin96', () => {
     ).toThrow('serial must fit within 38 bits');
   });
 
+  it('rejects a numeric company prefix without a partition', () => {
+    expect(() =>
+      encodeSgtin96({ companyPrefix: 614141, itemReference: 812345, serial: 1 }),
+    ).toThrow('companyPrefix as a number loses leading zeros');
+  });
+
+  it('pads a numeric company prefix to the given partition', () => {
+    const fromNumber = encodeSgtin96({ ...baseInput, companyPrefix: 614141, partition: 5 });
+
+    expect(fromNumber).toEqual(encodeSgtin96(baseInput));
+  });
+
+  it('rejects a numeric company prefix that is too long for its partition', () => {
+    expect(() => encodeSgtin96({ ...baseInput, companyPrefix: 12345678, partition: 5 })).toThrow(
+      'companyPrefix must be at most 7 digits',
+    );
+  });
+
+  it('rejects a numeric company prefix with an unsupported partition', () => {
+    expect(() => encodeSgtin96({ ...baseInput, companyPrefix: 614141, partition: 7 })).toThrow(
+      'Unsupported SGTIN-96 partition 7',
+    );
+  });
+
   it('rejects unsupported partitions when parsing', () => {
     const value = buildEpc96([
       { value: 0x30n, bits: 8 },

@@ -47,7 +47,11 @@ export type EpcResult = Sgtin96Result | Gid96Result;
  * ```
  */
 export type Sgtin96Input = {
-  /** Company prefix assigned by GS1. */
+  /**
+   * Company prefix assigned by GS1. Its digit count selects the partition, so
+   * pass it as a string to keep leading zeros. A number is accepted only with
+   * `partition` set, and is left-padded to that partition's width.
+   */
   companyPrefix: string | number;
   /** Item reference within the company prefix. */
   itemReference: string | number;
