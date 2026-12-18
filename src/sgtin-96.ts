@@ -102,7 +102,7 @@ const SGTIN_96_PARTITIONS: PartitionDefinition[] = [
 ];
 
 /**
- * Encode SGTIN-96 from GS1 components.
+ * Encode SGTIN-96 from GS1 components. `filter` defaults to 0 ("all others").
  *
  * @example
  * ```ts
@@ -268,7 +268,9 @@ export function validateGs1CheckDigit(code: string): boolean {
 }
 
 /**
- * Convert a UPC-A into an SGTIN-96 EPC.
+ * Encode a GTIN-12 into an SGTIN-96 EPC. Pass the code as `gtin12`, or as
+ * `upc` since UPC-A is the barcode form of GTIN-12. `filter` defaults to 1
+ * ("point of sale item"), unlike `encodeSgtin96`, which defaults to 0.
  *
  * @example
  * ```ts
@@ -297,7 +299,7 @@ export function encodeSgtin96FromGtin12(input: Gtin12ToSgtin96Input): Sgtin96Res
 /** UPC-A is the barcode representation of GTIN-12. */
 export const encodeSgtin96FromUpcA = encodeSgtin96FromGtin12;
 
-/** Encode a GTIN-13 into an SGTIN-96 EPC. */
+/** Encode a GTIN-13 into an SGTIN-96 EPC. `filter` defaults to 1 ("point of sale item"). */
 export function encodeSgtin96FromGtin13(input: Gtin13ToSgtin96Input): Sgtin96Result {
   const isEan = 'ean13' in input && input.ean13 !== undefined;
   const code = isEan ? input.ean13 : input.gtin13;
@@ -314,7 +316,7 @@ export function encodeSgtin96FromGtin13(input: Gtin13ToSgtin96Input): Sgtin96Res
 export const encodeSgtin96FromEan13: (input: Ean13ToSgtin96Input) => Sgtin96Result =
   encodeSgtin96FromGtin13;
 
-/** Encode a GTIN-8 into an SGTIN-96 EPC. */
+/** Encode a GTIN-8 into an SGTIN-96 EPC. `filter` defaults to 1 ("point of sale item"). */
 export function encodeSgtin96FromGtin8(input: Gtin8ToSgtin96Input): Sgtin96Result {
   const isEan = 'ean8' in input && input.ean8 !== undefined;
   const code = isEan ? input.ean8 : input.gtin8;

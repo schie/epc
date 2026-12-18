@@ -67,6 +67,8 @@ sgtin96ToGtin14(fromGtin); // '00036000291452'
 
 `encodeSgtin96FromGtin13`/`encodeSgtin96FromEan13` and `encodeSgtin96FromGtin8`/`encodeSgtin96FromEan8` work the same way for 13- and 8-digit codes.
 
+> **Filter defaults differ.** When `filter` is omitted, `encodeSgtin96` uses `0` ("all others"), while the GTIN/UPC/EAN encoders use `1` ("point of sale item"), the usual value for retail items. The same item encoded both ways without a `filter` gives two different EPCs, so pass `filter` explicitly if you mix them.
+
 ## 📦 Package Information
 
 - **ES Modules**: Full ESM support with tree shaking
