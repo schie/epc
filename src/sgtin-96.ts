@@ -118,7 +118,7 @@ const SGTIN_96_PARTITIONS: PartitionDefinition[] = [
  */
 export function encodeSgtin96(input: Sgtin96Input): Sgtin96Result {
   const filter = normalizeFilter(input.filter);
-  const companyPrefix = normalizeDigits(input.companyPrefix, 'companyPrefix');
+  const companyPrefix = normalizeCompanyPrefix(input.companyPrefix, input.partition);
   const itemReference = normalizeDigits(input.itemReference, 'itemReference');
   const serial = normalizeBigInt(input.serial, 'serial');
   const partition = resolveSgtinPartition(companyPrefix.length, input.partition);
@@ -447,6 +447,36 @@ export function resolveSgtinPartition(companyPrefixDigits: number, partition?: n
  */
 export function isSgtin96Header(header: bigint): boolean {
   return header === SGTIN_96_HEADER;
+}
+
+/**
+ * Normalize the company prefix to its digit string.
+ *
+ * The digit count selects the partition, so a numeric prefix, which cannot
+ * carry leading zeros, is only accepted with an explicit partition and is
+ * left-padded to that partition's width.
+ *
+ * @example
+ * ```ts
+ * normalizeCompanyPrefix(614141, 5);
+ * // => '0614141'
+ * ```
+ */
+function normalizeCompanyPrefix(value: string | number, partition?: number): string {
+  const digits = normalizeDigits(value, 'companyPrefix');
+  if (typeof value !== 'number') {
+    return digits;
+  }
+  if (partition === undefined) {
+    throw new Error(
+      'companyPrefix as a number loses leading zeros; pass it as a string or provide partition',
+    );
+  }
+  const def = SGTIN_96_PARTITIONS[partition];
+  if (!def) {
+    throw new Error(`Unsupported SGTIN-96 partition ${partition}`);
+  }
+  return padDigits(digits, def.companyPrefixDigits, 'companyPrefix');
 }
 
 /**
