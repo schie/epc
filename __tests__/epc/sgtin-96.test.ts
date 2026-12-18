@@ -227,6 +227,14 @@ describe('encodeSgtin96FromUpcA', () => {
     ).toThrow('companyPrefixLength must leave room for an item reference');
   });
 
+  it('rejects a missing code at runtime', () => {
+    expect(() =>
+      encodeSgtin96FromUpcA({ companyPrefixLength: 6, serial: 1 } as unknown as Parameters<
+        typeof encodeSgtin96FromUpcA
+      >[0]),
+    ).toThrow('gtin12 must be a 12-digit string');
+  });
+
   it('rejects UPCs with invalid check digits', () => {
     expect(() =>
       encodeSgtin96FromUpcA({

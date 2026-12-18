@@ -132,6 +132,12 @@ describe('normalizeDigits', () => {
   it('rejects non-digit strings', () => {
     expect(() => normalizeDigits('12A3', 'field')).toThrow('field must contain digits only');
   });
+
+  it('rejects non-numeric types at runtime', () => {
+    expect(() => normalizeDigits(undefined as unknown as string, 'field')).toThrow(
+      'field must be a string, number, or bigint',
+    );
+  });
 });
 
 describe('normalizeBigInt', () => {
@@ -153,6 +159,12 @@ describe('normalizeBigInt', () => {
   it('rejects invalid string inputs', () => {
     expect(() => normalizeBigInt('abc', 'value')).toThrow('value must contain digits only');
   });
+
+  it('rejects non-numeric types at runtime', () => {
+    expect(() => normalizeBigInt(null as unknown as string, 'value')).toThrow(
+      'value must be a string, number, or bigint',
+    );
+  });
 });
 
 describe('padDigits', () => {
@@ -172,5 +184,11 @@ describe('normalizeFixedDigits', () => {
 
   it('rejects mismatched lengths', () => {
     expect(() => normalizeFixedDigits('123', 'field', 4)).toThrow('field must be 4 digits');
+  });
+
+  it('rejects non-string input at runtime', () => {
+    expect(() => normalizeFixedDigits(1234 as unknown as string, 'field', 4)).toThrow(
+      'field must be a 4-digit string',
+    );
   });
 });
