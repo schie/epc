@@ -256,14 +256,30 @@ describe('encodeSgtin96FromUpcA', () => {
     ).toThrow('indicatorDigit must be an integer between 0 and 9');
   });
 
+  it.each<string | number | bigint>([0, '0', 0n])(
+    'accepts serial %p, matching encodeSgtin96',
+    (serial) => {
+      const encoded = encodeSgtin96FromUpcA({
+        upc: '036000291452',
+        companyPrefixLength: 6,
+        serial,
+      });
+
+      expect(encoded.fields.serial).toBe('0');
+      expect(encoded).toEqual(
+        encodeSgtin96({ companyPrefix: '0036000', itemReference: '029145', serial: 0, filter: 1 }),
+      );
+    },
+  );
+
   it('rejects invalid serial values', () => {
     expect(() =>
       encodeSgtin96FromUpcA({
         upc: '036000291452',
         companyPrefixLength: 6,
-        serial: 0,
+        serial: -1,
       }),
-    ).toThrow('serial must be a positive integer');
+    ).toThrow('serial must be a non-negative integer');
 
     expect(() =>
       encodeSgtin96FromUpcA({
