@@ -150,11 +150,13 @@ export function normalizeDigits(value: string | number | bigint, field: string):
       throw new Error(`${field} must be a non-negative integer`);
     }
     normalized = String(value);
-  } else {
+  } else if (typeof value === 'bigint') {
     if (value < 0n) {
       throw new Error(`${field} must be a non-negative integer`);
     }
     normalized = value.toString(10);
+  } else {
+    throw new Error(`${field} must be a string, number, or bigint`);
   }
   if (!/^\d+$/.test(normalized)) {
     throw new Error(`${field} must contain digits only`);
@@ -183,6 +185,9 @@ export function normalizeBigInt(value: string | number | bigint, field: string):
       throw new Error(`${field} must be a non-negative integer`);
     }
     return BigInt(value);
+  }
+  if (typeof value !== 'string') {
+    throw new Error(`${field} must be a string, number, or bigint`);
   }
   const trimmed = value.trim();
   if (!/^\d+$/.test(trimmed)) {
@@ -230,6 +235,9 @@ export function formatDigits(value: bigint, length: number): string {
  * ```
  */
 export function normalizeFixedDigits(value: string, field: string, length: number): string {
+  if (typeof value !== 'string') {
+    throw new Error(`${field} must be a ${length}-digit string`);
+  }
   const digits = normalizeDigits(value, field);
   if (digits.length !== length) {
     throw new Error(`${field} must be ${length} digits`);
